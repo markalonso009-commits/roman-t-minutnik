@@ -52,5 +52,9 @@
                    Text="Skończone cykle: 0"
                    FontSize="16"
                    HorizontalAlignment="Center" />
+
+        <TextBlock Text="Historia ukończonych cykli:"
+                   FontWeight="SemiBold" />
+        <ListBox Name="HistoryList" Height="110" />
     </StackPanel>
 </Window>
