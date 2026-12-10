@@ -26,7 +26,24 @@ public partial class MainWindow : Window
         };
         _timer.Tick += OnTimerTick;
 
+        WorkMinutesInput.TextChanged += OnDurationInputChanged;
+        BreakMinutesInput.TextChanged += OnDurationInputChanged;
+
         UpdateDisplay();
+    }
+
+    private void OnDurationInputChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (!TryApplyConfiguredDurations())
+        {
+            return;
+        }
+
+        if (!_isRunning && !_hasStartedPhase)
+        {
+            _remainingSeconds = _isBreak ? _breakDurationSeconds : _workDurationSeconds;
+            UpdateDisplay();
+        }
     }
 
     private void OnStartPauseClick(object? sender, RoutedEventArgs e)
@@ -41,7 +58,11 @@ public partial class MainWindow : Window
 
         if (!_hasStartedPhase)
         {
-            ApplyConfiguredDurations();
+            if (!TryApplyConfiguredDurations())
+            {
+                return;
+            }
+
             _remainingSeconds = _isBreak ? _breakDurationSeconds : _workDurationSeconds;
             _hasStartedPhase = true;
         }
@@ -58,7 +79,7 @@ public partial class MainWindow : Window
         _isBreak = false;
         _hasStartedPhase = false;
 
-        ApplyConfiguredDurations();
+        TryApplyConfiguredDurations();
         _remainingSeconds = _workDurationSeconds;
         UpdateDisplay();
     }
@@ -76,7 +97,7 @@ public partial class MainWindow : Window
         if (!_isBreak)
         {
             _cycles++;
-            ApplyConfiguredDurations();
+            TryApplyConfiguredDurations();
             _isBreak = true;
             _remainingSeconds = _breakDurationSeconds;
             _hasStartedPhase = true;
@@ -88,23 +109,47 @@ public partial class MainWindow : Window
             _isRunning = false;
             _isBreak = false;
             _hasStartedPhase = false;
-            ApplyConfiguredDurations();
+            TryApplyConfiguredDurations();
             _remainingSeconds = _workDurationSeconds;
             UpdateDisplay();
         }
     }
 
-    private void ApplyConfiguredDurations()
+    private bool TryApplyConfiguredDurations()
     {
-        if (TryParseDurationSeconds(WorkMinutesInput.Text, out int workSeconds))
+        bool workValid = TryParseDurationSeconds(WorkMinutesInput.Text, out int workSeconds);
+        bool breakValid = TryParseDurationSeconds(BreakMinutesInput.Text, out int breakSeconds);
+
+        if (workValid)
         {
             _workDurationSeconds = workSeconds;
         }
 
-        if (TryParseDurationSeconds(BreakMinutesInput.Text, out int breakSeconds))
+        if (breakValid)
         {
             _breakDurationSeconds = breakSeconds;
         }
+
+        if (!workValid)
+        {
+            SetValidationError("Nieprawidłowa długość pracy — podaj dodatnią liczbę minut (np. 25 lub 25,5).");
+            return false;
+        }
+
+        if (!breakValid)
+        {
+            SetValidationError("Nieprawidłowa długość przerwy — podaj dodatnią liczbę minut (np. 5 lub 2,5).");
+            return false;
+        }
+
+        SetValidationError(string.Empty);
+        return true;
+    }
+
+    private void SetValidationError(string message)
+    {
+        ValidationText.Text = message;
+        ValidationText.IsVisible = !string.IsNullOrEmpty(message);
     }
 
     private static bool TryParseDurationSeconds(string? text, out int totalSeconds)

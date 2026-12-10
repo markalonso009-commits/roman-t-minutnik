@@ -57,6 +57,12 @@
                          Text="5" />
             </Grid>
 
+            <TextBlock Name="ValidationText"
+                       Foreground="Crimson"
+                       FontSize="13"
+                       TextWrapping="Wrap"
+                       IsVisible="False" />
+
             <StackPanel Orientation="Horizontal" Spacing="12">
                 <Button Name="StartPauseButton"
                         Content="Start"
