@@ -73,6 +73,8 @@
                         Width="120"
                         Click="OnResetClick" />
             </StackPanel>
+
+            <ListBox Name="HistoryList" />
         </StackPanel>
     </Border>
 </Window>

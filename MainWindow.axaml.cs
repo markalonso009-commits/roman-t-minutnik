@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -15,6 +16,7 @@ public partial class MainWindow : Window
     private bool _isRunning;
     private bool _isBreak;
     private bool _hasStartedPhase;
+    private readonly List<string> _history = new();
 
     public MainWindow()
     {
@@ -97,6 +99,8 @@ public partial class MainWindow : Window
         if (!_isBreak)
         {
             _cycles++;
+            _history.Add($"{DateTime.Now:HH:mm} — cykl {_cycles}");
+            HistoryList.ItemsSource = _history.ToArray();
             TryApplyConfiguredDurations();
             _isBreak = true;
             _remainingSeconds = _breakDurationSeconds;
