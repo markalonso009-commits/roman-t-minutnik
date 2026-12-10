@@ -2,8 +2,71 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="460"
+        Width="520" Height="460"
+        MinWidth="440" MinHeight="380"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik">
+    <Window.Styles>
+        <Style Selector="ListBox">
+            <Setter Property="MinHeight" Value="110" />
+            <Setter Property="MaxHeight" Value="160" />
+            <Setter Property="Margin" Value="0,8,0,0" />
+        </Style>
+    </Window.Styles>
+
+    <Border Padding="24">
+        <StackPanel Spacing="16">
+            <TextBlock Name="PhaseText"
+                       Text="Tryb: Praca"
+                       FontSize="18"
+                       FontWeight="SemiBold" />
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="24"
+                        VerticalAlignment="Center">
+                <TextBlock Name="TimeText"
+                           Text="25:00"
+                           FontSize="48"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Name="CyclesText"
+                           Text="Skończone cykle: 0"
+                           FontSize="18"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="Auto,110,24,Auto,110"
+                  RowDefinitions="Auto"
+                  VerticalAlignment="Center">
+                <TextBlock Grid.Column="0"
+                           Text="Praca (min):"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+                <TextBox Grid.Column="1"
+                         Name="WorkMinutesInput"
+                         Text="25" />
+
+                <TextBlock Grid.Column="3"
+                           Text="Przerwa (min):"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+                <TextBox Grid.Column="4"
+                         Name="BreakMinutesInput"
+                         Text="5" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Name="StartPauseButton"
+                        Content="Start"
+                        Width="120"
+                        Click="OnStartPauseClick" />
+                <Button Name="ResetButton"
+                        Content="Reset"
+                        Width="120"
+                        Click="OnResetClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
 </Window>
